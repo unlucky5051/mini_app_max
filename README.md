@@ -29,13 +29,11 @@
 # 1. БД
 psql -U postgres -c "CREATE DATABASE region_services;"
 
-# 2. Backend
-cd backend
+# 2. Python (один .venv в корне)
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+pip install -r backend/requirements.txt
 cp .env.example .env
-cd ..
 
 # 3. Frontend deps
 yarn install
@@ -90,7 +88,7 @@ yarn build   # → public/
    |--/utils <- общие утилиты
    |--App.tsx <- главный компонент приложения
    |- main.tsx <- точка входа в приложение
-|--/static <- папка со статикой, которая копируется при сборке
+|--/static <- ассеты (иконки, шрифты); seed region*.json сюда же, но в сборку SPA не попадает
 |--/public <- папка со сборкой (создается при yarn build)
 |--index.html
 ```
@@ -105,7 +103,7 @@ yarn build   # → public/
 - структура роутинга описывается в объекте [ROUTER](src/config/router/router.tsx)
 - Компонент [RootLayoutPage](src/pages/RootLayoutPage/RootLayoutPage.tsx) рендерит страницы, которые передает роутер в виде `outlet` и анимирует переходы между ними с помощью компонента [AnimatePresence](https://www.framer.com/motion/animate-presence/) из библиотеки Framer Motion
 
-Также к проекту подключен [MobX](https://mobx.js.org/) и создан глобальный стор [RootStore](src/store/globals/RootStore/RootStore.ts), который может содержать любые подсторы.
+Также к проекту подключен [MobX](https://mobx.js.org/) и создан глобальный стор [RootStore](src/store/globals/root/RootStore.ts), который может содержать любые подсторы.
 
 ### Настройка шрифтов на сетапе проекта
 

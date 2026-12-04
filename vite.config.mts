@@ -1,9 +1,10 @@
+import fs from 'fs';
 import path from 'path';
 
 import legacy from '@vitejs/plugin-legacy';
 import react from '@vitejs/plugin-react-swc';
 import autoprefixer from 'autoprefixer';
-import { defineConfig, loadEnv, type AliasOptions } from 'vite';
+import { defineConfig, loadEnv, type AliasOptions, type Plugin } from 'vite';
 import checker from 'vite-plugin-checker';
 import { createHtmlPlugin } from 'vite-plugin-html';
 import svgr from 'vite-plugin-svgr';
@@ -13,6 +14,21 @@ import tsConfig from './tsconfig.json';
 
 const SRC_PATH = path.resolve(__dirname, 'src');
 const BUILD_PATH = path.resolve(__dirname, 'public');
+
+/** Seed/data файлы лежат в publicDir (`static/`), но не должны раздаваться со SPA. */
+const SEED_PUBLIC_EXCLUDES = ['region.json', 'region.example.json', 'channels-and-services.zip'];
+
+const omitSeedFromDist = (): Plugin => ({
+  name: 'omit-seed-from-dist',
+  writeBundle() {
+    for (const name of SEED_PUBLIC_EXCLUDES) {
+      const file = path.join(BUILD_PATH, name);
+      if (fs.existsSync(file)) {
+        fs.unlinkSync(file);
+      }
+    }
+  },
+});
 
 const defineEnvVariables = (variables: string[]): Record<string, any> =>
   variables.reduce(
@@ -74,6 +90,7 @@ export default defineConfig(({ mode }) => {
       alias: getAliases(),
     },
     plugins: [
+      omitSeedFromDist(),
       checker({
         typescript: true,
       }),

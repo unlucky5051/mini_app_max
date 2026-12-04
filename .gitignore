@@ -1,11 +1,16 @@
 .idea
-.venv
-backend/.venv/
-node_modules/
+.tools/
+
+# Python
+.venv/
 __pycache__/
 *.pyc
 *.egg-info/
 .pytest_cache/
-backend/.env
+
+# Env
 .env
 .env.local
+
+# Frontend
+node_modules/

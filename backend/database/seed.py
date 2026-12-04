@@ -39,14 +39,14 @@ def resolve_json_path(explicit: str | Path | None = None) -> Path:
 
 
 def clear_tables() -> None:
-    with db.atomic():
-        ServiceCategory.delete().execute()
-        ChannelCategory.delete().execute()
-        Service.delete().execute()
-        Channel.delete().execute()
-        Category.delete().execute()
-        SupportItem.delete().execute()
-        Analytics.delete().execute()
+    """Очистка таблиц. Вызывать внутри db.atomic() вместе с вставкой."""
+    ServiceCategory.delete().execute()
+    ChannelCategory.delete().execute()
+    Service.delete().execute()
+    Channel.delete().execute()
+    Category.delete().execute()
+    SupportItem.delete().execute()
+    Analytics.delete().execute()
 
 
 def _normalize_type(raw: str | None) -> str:
@@ -57,72 +57,72 @@ def _normalize_type(raw: str | None) -> str:
 
 
 def seed_from_data(data: dict) -> None:
-    with db.atomic():
-        for index, item in enumerate(data.get("categories") or []):
-            Category.create(
-                id=item["id"],
-                name=item["name"],
-                icon=item.get("icon"),
-                show_on_main=bool(item.get("show_on_main", False)),
-                sort_order=index,
-            )
-
-        for index, item in enumerate(data.get("channels") or []):
-            Channel.create(
-                id=item["id"],
-                name=item["name"],
-                description=item["description"],
-                icon=item.get("icon"),
-                type=_normalize_type(item.get("type")),
-                owner=item["owner"],
-                link=item["link"],
-                tags_json=json.dumps(item.get("tags") or [], ensure_ascii=False),
-                popular=bool(item.get("popular", False)),
-                federal=bool(item.get("federal", False)),
-                sort_order=index,
-            )
-            for category_id in item.get("category_ids") or []:
-                ChannelCategory.create(channel=item["id"], category=category_id)
-
-        for index, item in enumerate(data.get("services") or []):
-            Service.create(
-                id=item["id"],
-                name=item["name"],
-                description=item["description"],
-                icon=item.get("icon"),
-                type=_normalize_type(item.get("type")),
-                owner=item["owner"],
-                link=item["link"],
-                tags_json=json.dumps(item.get("tags") or [], ensure_ascii=False),
-                popular=bool(item.get("popular", False)),
-                federal=bool(item.get("federal", False)),
-                sort_order=index,
-            )
-            for category_id in item.get("category_ids") or []:
-                ServiceCategory.create(service=item["id"], category=category_id)
-
-        support = data.get("support") or {}
-        for kind in ("chatbot", "operator", "techSupport"):
-            entry = support.get(kind)
-            if entry is None:
-                SupportItem.create(kind=kind, name=None, description=None, link=None)
-            else:
-                SupportItem.create(
-                    kind=kind,
-                    name=entry.get("name"),
-                    description=entry.get("description"),
-                    link=entry.get("link"),
-                )
-
-        analytics = data.get("analytics") or {}
-        mytracker = analytics.get("mytracker") or {}
-        yandex = analytics.get("yandexMetrika") or {}
-        Analytics.create(
-            mytracker_enabled=bool(mytracker.get("enabled", False)),
-            mytracker_tracker_id=str(mytracker.get("trackerId") or ""),
-            yandex_metrika_enabled=bool(yandex.get("enabled", False)),
-            yandex_metrika_counter_id=str(yandex.get("counterId") or ""),
+    """Вставка данных. Вызывать внутри db.atomic()."""
+    for index, item in enumerate(data.get("categories") or []):
+        Category.create(
+            id=item["id"],
+            name=item["name"],
+            icon=item.get("icon"),
+            show_on_main=bool(item.get("show_on_main", False)),
+            sort_order=index,
         )
+
+    for index, item in enumerate(data.get("channels") or []):
+        Channel.create(
+            id=item["id"],
+            name=item["name"],
+            description=item["description"],
+            icon=item.get("icon"),
+            type=_normalize_type(item.get("type")),
+            owner=item["owner"],
+            link=item["link"],
+            tags_json=json.dumps(item.get("tags") or [], ensure_ascii=False),
+            popular=bool(item.get("popular", False)),
+            federal=bool(item.get("federal", False)),
+            sort_order=index,
+        )
+        for category_id in item.get("category_ids") or []:
+            ChannelCategory.create(channel=item["id"], category=category_id)
+
+    for index, item in enumerate(data.get("services") or []):
+        Service.create(
+            id=item["id"],
+            name=item["name"],
+            description=item["description"],
+            icon=item.get("icon"),
+            type=_normalize_type(item.get("type")),
+            owner=item["owner"],
+            link=item["link"],
+            tags_json=json.dumps(item.get("tags") or [], ensure_ascii=False),
+            popular=bool(item.get("popular", False)),
+            federal=bool(item.get("federal", False)),
+            sort_order=index,
+        )
+        for category_id in item.get("category_ids") or []:
+            ServiceCategory.create(service=item["id"], category=category_id)
+
+    support = data.get("support") or {}
+    for kind in ("chatbot", "operator", "techSupport"):
+        entry = support.get(kind)
+        if entry is None:
+            SupportItem.create(kind=kind, name=None, description=None, link=None)
+        else:
+            SupportItem.create(
+                kind=kind,
+                name=entry.get("name"),
+                description=entry.get("description"),
+                link=entry.get("link"),
+            )
+
+    analytics = data.get("analytics") or {}
+    mytracker = analytics.get("mytracker") or {}
+    yandex = analytics.get("yandexMetrika") or {}
+    Analytics.create(
+        mytracker_enabled=bool(mytracker.get("enabled", False)),
+        mytracker_tracker_id=str(mytracker.get("trackerId") or ""),
+        yandex_metrika_enabled=bool(yandex.get("enabled", False)),
+        yandex_metrika_counter_id=str(yandex.get("counterId") or ""),
+    )
 
 
 def seed_data(*, force: bool = False, json_path: str | Path | None = None) -> None:
@@ -134,10 +134,10 @@ def seed_data(*, force: bool = False, json_path: str | Path | None = None) -> No
     path = resolve_json_path(json_path)
     data = json.loads(path.read_text(encoding="utf-8"))
 
-    if force:
-        clear_tables()
-
-    seed_from_data(data)
+    with db.atomic():
+        if force:
+            clear_tables()
+        seed_from_data(data)
     logger.info("Seed выполнен из %s", path)
 
 
@@ -161,7 +161,6 @@ def build_region_config() -> dict:
 
     channels = []
     for row in Channel.select().order_by(Channel.sort_order, Channel.id):
-        category_ids = channel_cats.get(row.id, [])
         item = {
             "id": row.id,
             "name": row.name,
@@ -169,13 +168,12 @@ def build_region_config() -> dict:
             "type": row.type,
             "owner": row.owner,
             "link": row.link,
+            "category_ids": channel_cats.get(row.id, []),
         }
         if row.icon:
             item["icon"] = row.icon
         if row.tags:
             item["tags"] = row.tags
-        if category_ids:
-            item["category_ids"] = category_ids
         if row.popular:
             item["popular"] = True
         if row.federal:

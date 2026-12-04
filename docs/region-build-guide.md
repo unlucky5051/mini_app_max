@@ -29,13 +29,12 @@ python3 --version
 yarn install
 ```
 
-API (`backend/`):
+Python (корневой `.venv`):
 
 ```bash
-cd backend
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+pip install -r backend/requirements.txt
 cp .env.example .env   # укажите DB_*
 ```
 
@@ -53,7 +52,7 @@ CREATE DATABASE region_services;
 2. **Seed (опционально)** — положите `static/region.json` (или используйте `region.example.json`) и при первом старте API данные попадут в PostgreSQL.
 3. **Запустите всё на одном порту** (из корня репозитория):
    ```bash
-   source backend/.venv/bin/activate
+   source .venv/bin/activate
    python main.py
    ```
 
@@ -86,8 +85,9 @@ CREATE DATABASE region_services;
 yarn validate
 ```
 
-Проверяет `static/region.json`, если файл есть (удобно перед `python scripts/seed_from_json.py`).  
-Если файла нет — только предупреждение: данные живут в БД.
+Проверяет `static/region.json`, если файл есть (удобно перед `python backend/scripts/seed_from_json.py`).  
+Если файла нет — только предупреждение: данные живут в БД.  
+Файл seed в сборку SPA не копируется (остаётся только в `static/` для заливки в PostgreSQL).
 
 ---
 

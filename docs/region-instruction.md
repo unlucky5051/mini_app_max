@@ -31,7 +31,7 @@
 
 1. **Получаете проект** — репозиторий с фронтом, `backend/` и этой инструкцией
 2. **Устанавливаете окружение** — Node.js, Yarn, Python, PostgreSQL (см. [руководство по сборке](region-build-guide.md))
-3. **Поднимаете API и БД** — создаёте базу, указываете `DB_*` в `backend/.env`, из корня запускаете `python main.py` (при пустой БД seed подтянется из JSON)
+3. **Поднимаете API и БД** — создаёте базу, указываете `DB_*` в корневом `.env`, из корня запускаете `python main.py` (при пустой БД seed подтянется из JSON)
 4. **Кладёте картинки** в папки `static/static/categories/`, `static/static/channels/`, `static/static/services/` (см. [раздел 5](#5-работа-с-картинками))
 5. **Правите контент в PostgreSQL** (или перезаливаете seed: `python backend/scripts/seed_from_json.py`)
 6. **Собираете фронт** — `yarn build`; результат — папка `public/` (подробности в [руководстве по сборке](region-build-guide.md))

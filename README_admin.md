@@ -4,7 +4,7 @@
 
 **Первичный seed:** положите `static/region.json` и один раз запустите `python main.py` на пустой БД — таблицы создадутся и заполнятся. Повторные запуски seed не перезаписывают данные.
 
-Подключение (значения из `backend/.env`):
+Подключение (значения из корневого `.env`):
 
 ```bash
 psql -h localhost -U postgres -d region_services
@@ -241,9 +241,8 @@ INSERT INTO analytics (
 Файл `static/region.json` можно залить целиком (старые данные будут удалены):
 
 ```bash
-cd backend
 source .venv/bin/activate
-python scripts/seed_from_json.py --json ../static/region.json
+python backend/scripts/seed_from_json.py --json static/region.json
 ```
 
 JSON должен быть валидным: двойные кавычки, без «висячих» запятых, внутри строк кавычки экранировать (`\"`).

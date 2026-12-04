@@ -10,11 +10,13 @@ import urllib.request
 from pathlib import Path
 
 BACKEND_DIR = Path(__file__).resolve().parents[1]
+ROOT_DIR = BACKEND_DIR.parent
+sys.path.insert(0, str(ROOT_DIR))
 sys.path.insert(0, str(BACKEND_DIR))
 
 from config import settings  # noqa: E402
 from database import init_db  # noqa: E402
-from database.models import Channel, db  # noqa: E402
+from database.models import _parse_tags, db  # noqa: E402
 from database.seed import build_region_config  # noqa: E402
 
 BASE = f"http://127.0.0.1:{settings.API_PORT}"
@@ -37,7 +39,7 @@ def main() -> int:
         if not ok:
             failed += 1
 
-    # DB build
+    # DB build (read-only)
     init_db(
         host=settings.DB_HOST,
         port=settings.DB_PORT,
@@ -52,19 +54,13 @@ def main() -> int:
         check("categories not empty", len(cfg["categories"]) > 0, str(len(cfg["categories"])))
         check("services not empty", len(cfg["services"]) > 0, str(len(cfg["services"])))
         check("analytics.mytracker present", "mytracker" in cfg["analytics"])
-        # corrupt tags must not crash
-        channel = Channel.select().first()
-        original = channel.tags_json
-        channel.tags_json = "{not-json"
-        channel.save()
-        try:
-            build_region_config()
-            check("corrupt tags_json tolerated", True)
-        except Exception as exc:  # noqa: BLE001
-            check("corrupt tags_json tolerated", False, str(exc))
-        finally:
-            channel.tags_json = original
-            channel.save()
+        check("channels have category_ids", all("category_ids" in ch for ch in cfg["channels"]))
+        check("services have category_ids", all("category_ids" in svc for svc in cfg["services"]))
+
+    # corrupt tags must not crash — без мутации живой БД
+    check("corrupt tags_json tolerated", _parse_tags("{not-json") is None)
+    check("non-list tags_json tolerated", _parse_tags('{"a":1}') is None)
+    check("valid tags_json parsed", _parse_tags('["a","b"]') == ["a", "b"])
 
     # HTTP
     try:
@@ -83,6 +79,26 @@ def main() -> int:
             len(region["channels"]) == len(cfg["channels"])
             and len(region["services"]) == len(cfg["services"]),
         )
+
+    # seed JSON не должен отдаваться со статики SPA (html=True может отдать index.html)
+    try:
+        req = urllib.request.Request(f"{BASE}/region.json", method="GET")
+        with urllib.request.urlopen(req, timeout=5) as resp:
+            raw = resp.read()
+            ctype = (resp.headers.get("content-type") or "").lower()
+            if "json" in ctype:
+                try:
+                    payload = json.loads(raw.decode("utf-8"))
+                except json.JSONDecodeError:
+                    payload = None
+                is_seed = isinstance(payload, dict) and "channels" in payload and "categories" in payload
+                check("GET /region.json not seed JSON", not is_seed)
+            else:
+                check("GET /region.json not seed JSON", True, "spa/html fallback")
+    except urllib.error.HTTPError as exc:
+        check("GET /region.json not seed JSON", exc.code in (404, 405), f"status={exc.code}")
+    except urllib.error.URLError as exc:
+        check("GET /region.json not seed JSON", False, str(exc))
 
     return 1 if failed else 0
 

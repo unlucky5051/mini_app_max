@@ -9,10 +9,16 @@ import { TAnalyticsPage } from './types';
 
 class AnalyticsStore implements IAnalyticsStore {
   private readonly _adapters: IAnalyticsAdapter[] = [];
+  private _initialized = false;
 
   constructor(private readonly _rootStore: IRootStore) {}
 
   readonly init = (): void => {
+    // Скрипты метрик в DOM не снимаются — повторный init на reload не нужен.
+    if (this._initialized) {
+      return;
+    }
+    this._initialized = true;
     this._adapters.length = 0;
 
     const { analytics } = this._rootStore.regionConfigStore.config;

@@ -2,9 +2,8 @@ from pathlib import Path
 
 from pydantic_settings import BaseSettings
 
-_ROOT = Path(__file__).resolve().parent
-_ENV_FILE = _ROOT / ".env"
-PROJECT_ROOT = _ROOT.parent
+PROJECT_ROOT = Path(__file__).resolve().parent
+_ENV_FILE = PROJECT_ROOT / ".env"
 PROJECT_NAME = "Сервисы региона"
 
 

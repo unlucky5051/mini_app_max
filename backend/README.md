@@ -6,24 +6,27 @@ FastAPI + Peewee + PostgreSQL.
 - `GET /health` — проверка живости
 - Статика мини-приложения раздаётся с того же порта из `public/`
 
+Зависимости ставятся в **корневой** `.venv` проекта.
+
 ## Подготовка
 
 ```sql
 CREATE DATABASE region_services;
 ```
 
+Из корня репозитория:
+
 ```bash
-cd backend
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+pip install -r backend/requirements.txt
 cp .env.example .env   # DB_HOST, DB_NAME, DB_USER, DB_PASSWORD
 ```
 
-## Запуск (из корня репозитория)
+## Запуск
 
 ```bash
-source backend/.venv/bin/activate
+source .venv/bin/activate
 python main.py
 ```
 
@@ -44,12 +47,13 @@ python main.py
 Повторные запуски seed не делают. Принудительно:
 
 ```bash
-cd backend
 source .venv/bin/activate
-python scripts/seed_from_json.py
+python backend/scripts/seed_from_json.py
 # или
-python scripts/seed_from_json.py --json ../static/region.json
+python backend/scripts/seed_from_json.py --json static/region.json
 ```
+
+Скрипты сами добавляют корень проекта и `backend/` в `sys.path` — запускайте из корня репозитория.
 
 ## Правка контента
 

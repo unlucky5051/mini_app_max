@@ -131,10 +131,72 @@ class Analytics(BaseModel):
         table_name = "analytics"
 
 
+def _table_columns(table_name: str) -> dict[str, str]:
+    rows = db.execute_sql(
+        """
+        SELECT column_name, is_nullable
+        FROM information_schema.columns
+        WHERE table_schema = current_schema()
+          AND table_name = %s
+        """,
+        (table_name,),
+    )
+    return {r[0]: r[1] for r in rows.fetchall()}
+
+
+def _ensure_column(table_name: str, column: str, ddl: str) -> None:
+    """Точечный ALTER для уже существующей таблицы."""
+    cols = _table_columns(table_name)
+    if not cols or column in cols:
+        return
+    db.execute_sql(f'ALTER TABLE "{table_name}" ADD COLUMN {ddl}')
+    logger.info("Schema patch: %s.%s", table_name, column)
+
+
+def _ensure_schema_patches() -> None:
+    """Добавляет недостающие колонки на уже существующих таблицах без Alembic."""
+    _ensure_column("categories", "icon", "icon VARCHAR(512)")
+    _ensure_column("categories", "show_on_main", "show_on_main BOOLEAN NOT NULL DEFAULT FALSE")
+    _ensure_column("categories", "sort_order", "sort_order INTEGER NOT NULL DEFAULT 0")
+
+    for table in ("channels", "services"):
+        _ensure_column(table, "icon", "icon VARCHAR(512)")
+        _ensure_column(table, "tags_json", "tags_json TEXT NOT NULL DEFAULT '[]'")
+        _ensure_column(table, "popular", "popular BOOLEAN NOT NULL DEFAULT FALSE")
+        _ensure_column(table, "federal", "federal BOOLEAN NOT NULL DEFAULT FALSE")
+        _ensure_column(table, "sort_order", "sort_order INTEGER NOT NULL DEFAULT 0")
+
+    _ensure_column("support_items", "name", "name VARCHAR(255)")
+    _ensure_column("support_items", "description", "description TEXT")
+    _ensure_column("support_items", "link", "link VARCHAR(1024)")
+
+    _ensure_column(
+        "analytics",
+        "mytracker_enabled",
+        "mytracker_enabled BOOLEAN NOT NULL DEFAULT FALSE",
+    )
+    _ensure_column(
+        "analytics",
+        "mytracker_tracker_id",
+        "mytracker_tracker_id VARCHAR(128) NOT NULL DEFAULT ''",
+    )
+    _ensure_column(
+        "analytics",
+        "yandex_metrika_enabled",
+        "yandex_metrika_enabled BOOLEAN NOT NULL DEFAULT FALSE",
+    )
+    _ensure_column(
+        "analytics",
+        "yandex_metrika_counter_id",
+        "yandex_metrika_counter_id VARCHAR(128) NOT NULL DEFAULT ''",
+    )
+
+
 def init_db(host: str, port: int, name: str, user: str, password: str) -> None:
     db.init(name, host=host, port=port, user=user, password=password)
     with db.connection_context():
         db.create_tables(ALL_TABLES, safe=True)
+        _ensure_schema_patches()
     logger.info("База данных инициализирована.")
 
 

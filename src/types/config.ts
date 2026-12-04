@@ -23,7 +23,7 @@ export type TChannel = {
   owner: string;
   link: string;
   tags?: string[];
-  category_ids?: string[];
+  category_ids: string[];
   popular?: boolean;
   federal?: boolean;
 };

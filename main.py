@@ -6,13 +6,12 @@ import subprocess
 import sys
 from pathlib import Path
 
+import uvicorn
+
+from config import PROJECT_NAME, settings
+
 ROOT = Path(__file__).resolve().parent
 BACKEND_DIR = ROOT / "backend"
-sys.path.insert(0, str(BACKEND_DIR))
-
-import uvicorn  # noqa: E402
-
-from config import PROJECT_NAME, settings  # noqa: E402
 
 logging.basicConfig(
     level=getattr(logging, settings.LOG_LEVEL, logging.INFO),
@@ -32,7 +31,7 @@ def _ensure_frontend_build() -> None:
         return
 
     if index.is_file() and "--rebuild" not in sys.argv:
-        logger.info("Frontend: %s (yarn build не нужен; --rebuild чтобы пересобрать)", index.parent)
+        logger.info("Frontend: %s", index.parent)
         return
 
     logger.info("Собираем frontend (yarn build)...")
@@ -47,7 +46,10 @@ def main() -> None:
 
     _ensure_frontend_build()
 
-    os.chdir(BACKEND_DIR)
+    # ROOT — config.py; BACKEND_DIR — пакеты api.* / database.*
+    sys.path.insert(0, str(ROOT))
+    sys.path.insert(0, str(BACKEND_DIR))
+    os.chdir(ROOT)
 
     host_label = "localhost" if settings.API_HOST == "0.0.0.0" else settings.API_HOST
     logger.info("%s: http://%s:%s", PROJECT_NAME, host_label, settings.API_PORT)
