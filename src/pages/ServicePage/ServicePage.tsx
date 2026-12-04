@@ -1,9 +1,9 @@
+import { observer } from 'mobx-react';
 import * as React from 'react';
 import { useParams } from 'react-router';
 
 import { Page, Typography } from 'components/common';
-import { findServiceOrChannel } from 'config/regionConfig';
-import { useAnalyticsStore } from 'store/hooks';
+import { useAnalyticsStore, useRegionConfigStore } from 'store/hooks';
 
 import s from './ServicePage.module.scss';
 import { ServiceActionButton } from './components/ServiceActionButton';
@@ -14,11 +14,8 @@ import { ServiceTags } from './components/ServiceTags';
 const ServicePage: React.FC = () => {
   const { serviceId } = useParams<{ serviceId: string }>();
   const { sendServiceOpen } = useAnalyticsStore();
-
-  const service = React.useMemo(
-    () => (serviceId ? findServiceOrChannel(serviceId) : undefined),
-    [serviceId]
-  );
+  const { findServiceOrChannel } = useRegionConfigStore();
+  const service = serviceId ? findServiceOrChannel(serviceId) : undefined;
 
   const handleOpen = React.useCallback(() => {
     if (service) {
@@ -51,4 +48,4 @@ const ServicePage: React.FC = () => {
   );
 };
 
-export default ServicePage;
+export default observer(ServicePage);

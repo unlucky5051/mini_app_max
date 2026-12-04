@@ -42,7 +42,7 @@ export const validateCategories = (config: Record<string, unknown>): Set<string>
     const prefix = `categories[${idx}]`;
 
     if (isNonEmptyString(cat.icon)) {
-      checkIcon(cat.icon, `${prefix}.icon`, 'categories');
+      checkIcon(cat.icon, `${prefix}.icon`, 'categories', false);
     } else {
       addError(
         prefix,

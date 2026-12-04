@@ -3,6 +3,7 @@ import { IAppStateModel } from 'store/models/AppStateModel/declaration';
 import { IAnalyticsStore } from '../analytics/declaration';
 import { IAppParamsStore } from '../appParams/declarations';
 import { IErrorStore } from '../error/declaration';
+import { IRegionConfigStore } from '../regionConfig/declaration';
 import { IRouterStore } from '../router/declarations';
 import { ISnackbarStore } from '../snackbar/declarations';
 
@@ -13,6 +14,7 @@ export interface IRootStore {
   readonly appParamsStore: IAppParamsStore;
   readonly routerStore: IRouterStore;
   readonly snackbarStore: ISnackbarStore;
+  readonly regionConfigStore: IRegionConfigStore;
   readonly analyticsStore: IAnalyticsStore;
   readonly errorStore: IErrorStore;
   readonly reload: () => void;

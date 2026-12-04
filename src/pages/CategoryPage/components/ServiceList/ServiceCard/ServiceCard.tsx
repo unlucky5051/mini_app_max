@@ -1,7 +1,9 @@
+import { observer } from 'mobx-react';
 import * as React from 'react';
 
 import { Avatar, Typography, CellAction } from 'components/common';
 import { resolveServiceItemIconUrl } from 'config/regionConfig';
+import { useRegionConfigStore } from 'store/hooks';
 import { TServiceItem } from 'types/config';
 
 import s from './ServiceCard.module.scss';
@@ -12,7 +14,8 @@ type TProps = {
 };
 
 const ServiceCard: React.FC<TProps> = ({ service, onClick }) => {
-  const iconUrl = resolveServiceItemIconUrl(service);
+  const { channelIds } = useRegionConfigStore();
+  const iconUrl = resolveServiceItemIconUrl(service, channelIds);
 
   const handleClick = React.useCallback(() => {
     onClick(service.id);
@@ -52,4 +55,4 @@ const ServiceCard: React.FC<TProps> = ({ service, onClick }) => {
   );
 };
 
-export default React.memo(ServiceCard);
+export default observer(ServiceCard);

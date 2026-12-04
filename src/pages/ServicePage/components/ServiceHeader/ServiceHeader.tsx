@@ -1,7 +1,9 @@
+import { observer } from 'mobx-react';
 import * as React from 'react';
 
 import { Avatar, Typography } from 'components/common';
 import { resolveServiceItemIconUrl } from 'config/regionConfig';
+import { useRegionConfigStore } from 'store/hooks';
 import { TServiceItem } from 'types/config';
 
 import { ServiceTypeBadge } from '../ServiceTypeBadge';
@@ -13,7 +15,8 @@ type TProps = {
 };
 
 const ServiceHeader: React.FC<TProps> = ({ service }) => {
-  const iconUrl = resolveServiceItemIconUrl(service);
+  const { channelIds } = useRegionConfigStore();
+  const iconUrl = resolveServiceItemIconUrl(service, channelIds);
 
   return (
     <div className={s.root}>
@@ -42,4 +45,4 @@ const ServiceHeader: React.FC<TProps> = ({ service }) => {
   );
 };
 
-export default React.memo(ServiceHeader);
+export default observer(ServiceHeader);

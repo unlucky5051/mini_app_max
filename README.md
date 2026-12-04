@@ -12,35 +12,53 @@
 
 ## Документация
 
-- [Инструкция для региона: настройка мини-приложения](docs/region-instruction.md)
-- [Сборка и проверка мини-приложения](docs/region-build-guide.md)
-- [Справочник аналитики: события и настройка счётчиков](docs/analytics-events.md)
+- [Быстрый старт](#быстрый-старт)
+- [Админка наполнения (SQL)](README_admin.md)
+- [Сборка и проверка](docs/region-build-guide.md)
+- [Инструкция по полям конфига / seed JSON](docs/region-instruction.md)
+- [Аналитика](docs/analytics-events.md)
+- [Backend](backend/README.md)
 
-## Сборка production
+Наполнение в рантайме — **PostgreSQL** (`GET /api/region`). Файл `static/region.json` — только первичный seed.
 
-### Node.js
+## Быстрый старт
 
-- **Версия**: Node.js 20.x
-- **Менеджер пакетов**: Yarn
+Требования: Node.js 20+, Yarn 1.x, Python 3.11+, PostgreSQL.
 
-### Установка зависимостей
+```bash
+# 1. БД
+psql -U postgres -c "CREATE DATABASE region_services;"
+
+# 2. Backend
+cd backend
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env
+cd ..
+
+# 3. Frontend deps
+yarn install
+
+# 4. Seed (опционально): положите static/region.json
+# 5. Запуск на одном порту
+python main.py
+```
+
+Откройте http://localhost:8000
+
+- Первый старт с пустой БД → seed из `static/region.json` (или `region.example.json`)
+- Дальше контент правится в PostgreSQL — см. [README_admin.md](README_admin.md)
+- Пересобрать фронт: `python main.py --rebuild`
+
+## Сборка production (только фронт)
 
 ```bash
 yarn install
+yarn build   # → public/
 ```
 
-### Команда сборки
-
-```bash
-yarn build
-```
-
-### Результат сборки
-
-- **Папка**: `public/`
-- **Статические файлы**: `public/static/`
-- **HTML**: `public/index.html`
-- **JavaScript/CSS**: `public/static/` с хешированными именами файлов
+Обычно достаточно `python main.py` (соберёт `public/`, если его ещё нет).
 
 
 ## Технологии
@@ -187,13 +205,19 @@ const Demo: React.FC = () => (
 
 ### Основные скрипты
 
-- Запуск dev-сервера:
+- Полный запуск (API + фронт на `:8000`):
+
+```
+python main.py
+```
+
+- Только Vite (нужен отдельно запущенный API):
 
 ```
 yarn dev
 ```
 
-- Сборка:
+- Сборка фронта:
 
 ```
 yarn build

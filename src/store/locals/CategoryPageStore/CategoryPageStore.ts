@@ -1,7 +1,6 @@
 import { computed, makeObservable } from 'mobx';
 
 import { TChipItem } from 'components/standalone/ChipsTrack';
-import { regionConfig } from 'config/regionConfig';
 import { IRootStore } from 'store/globals/root/declarations';
 import { ILocalStore } from 'store/interfaces';
 import ValueModel from 'store/models/ValueModel/ValueModel';
@@ -10,22 +9,9 @@ import { CategoryFiltersStore } from './CategoryFiltersStore';
 import { ALL_CATEGORY_ID } from './CategoryFiltersStore/config';
 import { filterByCategory } from './utils';
 
-const { services, channels, categories } = regionConfig;
-
-const allItems = [...services, ...channels];
-
-const categoriesWithItems = categories.filter((cat) =>
-  allItems.some((item) => item.category_ids?.includes(cat.id))
-);
-
 const ALL_SERVICES_LABEL = 'Все сервисы';
 
-export const CATEGORY_FILTER_CHIP_ITEMS: TChipItem[] = [
-  { id: ALL_CATEGORY_ID, label: 'Все' },
-  ...categoriesWithItems.map((cat) => ({ id: cat.id, label: cat.name })),
-];
-
-type TPrivateFields = '_baseServices';
+type TPrivateFields = '_baseServices' | '_categoriesWithItems';
 
 export class CategoryPageStore implements ILocalStore {
   readonly categoryId = new ValueModel<string | undefined>(undefined);
@@ -34,12 +20,12 @@ export class CategoryPageStore implements ILocalStore {
   constructor(
     categoryId: string | undefined,
     initialQuery: string | undefined,
-    rootStore: IRootStore,
+    private readonly _rootStore: IRootStore,
     initialSelectedCategoryId?: string
   ) {
     this.categoryId.setValue(categoryId);
 
-    const { sendSearchQuery, sendSearchEmpty } = rootStore.analyticsStore;
+    const { sendSearchQuery, sendSearchEmpty } = _rootStore.analyticsStore;
 
     this.filtersStore = new CategoryFiltersStore({
       getBaseItems: () => this._baseServices,
@@ -51,6 +37,10 @@ export class CategoryPageStore implements ILocalStore {
 
     makeObservable<CategoryPageStore, TPrivateFields>(this, {
       _baseServices: computed,
+      _categoriesWithItems: computed,
+      categoryFilterChipItems: computed,
+      categoryName: computed,
+      isAllCategories: computed,
     });
   }
 
@@ -59,6 +49,8 @@ export class CategoryPageStore implements ILocalStore {
   }
 
   get categoryName(): string {
+    const { categories } = this._rootStore.regionConfigStore.config;
+
     if (this.categoryId.value) {
       const cat = categories.find((c) => c.id === this.categoryId.value);
 
@@ -68,7 +60,26 @@ export class CategoryPageStore implements ILocalStore {
     return ALL_SERVICES_LABEL;
   }
 
+  get categoryFilterChipItems(): TChipItem[] {
+    return [
+      { id: ALL_CATEGORY_ID, label: 'Все' },
+      ...this._categoriesWithItems.map((cat) => ({ id: cat.id, label: cat.name })),
+    ];
+  }
+
+  private get _categoriesWithItems() {
+    const { services, channels, categories } = this._rootStore.regionConfigStore.config;
+    const allItems = [...services, ...channels];
+
+    return categories.filter((cat) =>
+      allItems.some((item) => item.category_ids?.includes(cat.id))
+    );
+  }
+
   private get _baseServices() {
+    const { services, channels } = this._rootStore.regionConfigStore.config;
+    const allItems = [...services, ...channels];
+
     return this.categoryId.value ? filterByCategory(allItems, this.categoryId.value) : allItems;
   }
 

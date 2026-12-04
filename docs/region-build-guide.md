@@ -8,108 +8,102 @@
 
 - **Node.js** — актуальная LTS-версия (минимальная версия 20.x)
 - **Yarn** версии 1.x
+- **Python** 3.11+
+- **PostgreSQL** 14+
 
 Проверка:
 
 ```bash
 node -v
 yarn -v
+python3 --version
 ```
 
 ---
 
 ## Установка зависимостей
 
-В корне репозитория:
+Фронт (корень репозитория):
 
 ```bash
 yarn install
+```
+
+API (`backend/`):
+
+```bash
+cd backend
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env   # укажите DB_*
+```
+
+Создайте БД:
+
+```sql
+CREATE DATABASE region_services;
 ```
 
 ---
 
 ## Пример работы приложения
 
-Чтобы быстро запустить приложение с тестовыми данными:
-
-1. **Переименуйте** файл `static/region.example.json` в `static/region.json`
-2. **Разархивируйте** `static/channels-and-services.zip` — в нём уже подготовлены тестовые картинки. Поместите распакованные папки `channels/` и `services/` внутрь папки `static/static/`.
-3. **Установите зависимости:**
+1. **Подготовьте картинки** — разархивируйте `static/channels-and-services.zip`, положите `channels/` и `services/` в `static/static/`.
+2. **Seed (опционально)** — положите `static/region.json` (или используйте `region.example.json`) и при первом старте API данные попадут в PostgreSQL.
+3. **Запустите всё на одном порту** (из корня репозитория):
    ```bash
-   yarn install
-   ```
-4. **Запустите проект локально:**
-   ```bash
-   yarn dev
+   source backend/.venv/bin/activate
+   python main.py
    ```
 
-Приложение откроется на `http://localhost:8080`.
+Приложение и API: `http://localhost:8000` (фронт из `public/`, данные — `GET /api/region`).  
+Пересборка фронта: `python main.py --rebuild`.
+
+Дальше контент правится **прямо в PostgreSQL** — без пересборки фронта.
 
 ---
 
 ## Где лежат настройки и картинки
 
-| Назначение       | Папка                        |
-| ---------------- | ---------------------------- |
-| Файл настроек    | `static/region.json`         |
-| Иконки категорий | `static/static/categories/`  |
-| Аватары каналов  | `static/static/channels/`    |
-| Иконки сервисов  | `static/static/services/`    |
+| Назначение            | Где                                      |
+| --------------------- | ---------------------------------------- |
+| Наполнение (рантайм)  | PostgreSQL (`categories`, `channels`, …) |
+| Seed JSON (опционально) | `static/region.json`                   |
+| Иконки категорий      | `static/static/categories/`              |
+| Аватары каналов       | `static/static/channels/`                |
+| Иконки сервисов       | `static/static/services/`                |
 
-> **Первый шаг:** создайте файл `static/region.json` и заполните его данными своего региона.
->
-> 1. Изучите структуру файла настроек в `docs/region-instruction.md`.
-> 2. Создайте `static/region.json` и внесите данные своего региона.
->
-> Примеры картинок для каналов и сервисов находятся в архиве `static/channels-and-regions.zip`. Папки `static/static/channels/` и `static/static/services/` нужно создать и наполнить картинками вашего региона.
+Подробности API и seed: `backend/README.md`. Структура полей: `docs/region-instruction.md`.
 
-В полях `icon` в JSON указывайте **имя файла** (например `housing.png`). Можно указать полный адрес картинки в интернете (`https://…`).
+В полях `icon` указывайте **имя файла** (например `housing.png`) или полный URL (`https://…`).
 
 ---
 
-## Проверка настроек
+## Проверка seed-JSON
 
 ```bash
 yarn validate
 ```
 
-Если в конце написано, что проверка **пройдена** и **ошибок нет** — можно собирать проект.
-
-Если есть **ошибки (ERRORS)** — их нужно исправить; сборка без исправлений не пройдёт. Что значит каждое сообщение — в `docs/region-instruction.md`, раздел «Ошибки валидации».
-
-**Предупреждения (WARNINGS)** сборку обычно не останавливают, но текст лучше прочитать.
+Проверяет `static/region.json`, если файл есть (удобно перед `python scripts/seed_from_json.py`).  
+Если файла нет — только предупреждение: данные живут в БД.
 
 ---
 
-## Сборка
+## Сборка фронта
 
 ```bash
 yarn build
 ```
 
-Перед сборкой снова запускается проверка. Если она не прошла, сборка прервётся.
-
----
-
-## Где лежит готовый сайт
-
-После успешной сборки всё нужное для выкладки — в папке `**public/**` в корне проекта. Эту папку и нужно разместить на хостинге или отдать тем, кто публикует мини-приложение.
-
----
-
-## Предпросмотр на компьютере (необязательно)
-
-После сборки можно локально открыть собранный вариант:
-
-```bash
-yarn dev
-```
-
-Откроется адрес с портом **8080**; перед публикацией лучше сделать `yarn build`.
+Результат — папка `public/`. При `python main.py` фронт и API доступны на одном порту `:8000`, данные — из `GET /api/region`.
 
 ---
 
 ## См. также
 
-- Заполнение контента и расшифровка ошибок: `docs/region-instruction.md`
+- Быстрый старт и админка наполнения: [README_admin.md](../README_admin.md)
+- Наполнение и поля: `docs/region-instruction.md`
+- Backend: `backend/README.md`
 - Аналитика: `docs/analytics-events.md`

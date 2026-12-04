@@ -30,6 +30,10 @@ const AppLayout: React.FC = () => {
       return <ui.Loader key="loader" />;
     }
 
+    if (appState.loadedWithError) {
+      return <ui.LoadError key="error" />;
+    }
+
     return (
       <ui.PageWrapper key={location.key} direction={direction}>
         {outlet}

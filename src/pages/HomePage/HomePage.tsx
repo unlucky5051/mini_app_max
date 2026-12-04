@@ -2,9 +2,8 @@ import { observer } from 'mobx-react';
 import * as React from 'react';
 
 import { Page } from 'components/common';
-import { regionConfig } from 'config/regionConfig';
 import { ERoutePath } from 'config/router';
-import { useAnalyticsStore, useRouterStore } from 'store/hooks';
+import { useAnalyticsStore, useRegionConfigStore, useRouterStore } from 'store/hooks';
 import { useExternalOpen } from 'utils/hooks';
 
 import s from './HomePage.module.scss';
@@ -14,26 +13,26 @@ import { ChannelCarousel } from './components/ChannelCarousel';
 import { SearchBar } from './components/SearchBar';
 import { SupportBlock } from './components/SupportBlock';
 
-const { channels, categories, services, support } = regionConfig;
-
-const hasSupportItems = Boolean(support.chatbot || support.operator || support.techSupport);
-
 const HomePage: React.FC = () => {
+  const { config } = useRegionConfigStore();
+  const { channels, categories, services, support } = config;
   const { push } = useRouterStore();
   const { sendChannelClick, sendCategoryClick, sendSupportClick } = useAnalyticsStore();
   const { open: openExternal, isLoading: isExternalOpening } = useExternalOpen();
+
+  const hasSupportItems = Boolean(support.chatbot || support.operator || support.techSupport);
 
   const categoriesWithSvs = React.useMemo(() => {
     const allItems = [...services, ...channels];
 
     return categories.filter((cat) => allItems.some((item) => item.category_ids?.includes(cat.id)));
-  }, []);
+  }, [services, channels, categories]);
 
   const mainCategories = React.useMemo(() => {
     const withServicesIds = new Set(categoriesWithSvs.map((c) => c.id));
 
     return categories.filter((cat) => cat.show_on_main && withServicesIds.has(cat.id));
-  }, [categoriesWithSvs]);
+  }, [categoriesWithSvs, categories]);
 
   const chipCategories = React.useMemo(() => {
     return categoriesWithSvs.filter((cat) => !cat.show_on_main);

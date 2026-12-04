@@ -41,7 +41,7 @@ export default defineConfig(({ mode }) => {
   const { INJECT_FONTS_PRELOAD_LINKS, INJECT_FONTS_FACES } = buildFontsInject();
 
   return {
-    define: defineEnvVariables(['NODE_ENV']),
+    define: defineEnvVariables(['NODE_ENV', 'VITE_API_BASE_URL']),
     base: '/',
     publicDir: 'static',
     build: {
@@ -49,7 +49,14 @@ export default defineConfig(({ mode }) => {
       assetsDir: 'static',
       sourcemap: 'hidden',
     },
-    server: {},
+    server: {
+      proxy: {
+        '/api': {
+          target: process.env.VITE_API_PROXY_TARGET || 'http://127.0.0.1:8000',
+          changeOrigin: true,
+        },
+      },
+    },
     css: {
       modules: {
         generateScopedName: IS_PROD ? '[hash:base64]' : '[name]__[local]__[hash:base64:5]',

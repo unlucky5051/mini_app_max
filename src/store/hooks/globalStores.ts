@@ -31,3 +31,5 @@ export const useSnackbarStore = createSubStoreHook('snackbarStore');
 export const useAnalyticsStore = createSubStoreHook('analyticsStore');
 
 export const useErrorStore = createSubStoreHook('errorStore');
+
+export const useRegionConfigStore = createSubStoreHook('regionConfigStore');

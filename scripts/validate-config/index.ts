@@ -12,13 +12,20 @@ import {
   validateUnusedCategories,
 } from './validators';
 
+/**
+ * Проверяет seed-JSON (static/region.json), если он есть.
+ * Источник правды в рантайме — PostgreSQL через GET /api/region.
+ */
 const validate = (): void => {
   if (!fs.existsSync(CONFIG_PATH)) {
     const hint = fs.existsSync(EXAMPLE_CONFIG_PATH)
-      ? `\n     Создайте его из шаблона: cp ${EXAMPLE_CONFIG_PATH} ${CONFIG_PATH}`
+      ? `\n     Для первичного seed: cp ${EXAMPLE_CONFIG_PATH} ${CONFIG_PATH}`
       : '';
 
-    addWarning('config', `Файл конфигурации не найден: ${CONFIG_PATH}${hint}`);
+    addWarning(
+      'config',
+      `Seed-файл не найден: ${CONFIG_PATH}.${hint}\n     Наполнение в рантайме читается из PostgreSQL (см. backend/README.md).`
+    );
 
     return;
   }

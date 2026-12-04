@@ -1,5 +1,3 @@
-import { findServiceOrChannel, regionConfig } from 'config/regionConfig';
-
 import { EErrorType } from '../error/types';
 import { IRootStore } from '../root/declarations';
 
@@ -12,8 +10,12 @@ import { TAnalyticsPage } from './types';
 class AnalyticsStore implements IAnalyticsStore {
   private readonly _adapters: IAnalyticsAdapter[] = [];
 
-  constructor(private readonly _rootStore: IRootStore) {
-    const { analytics } = regionConfig;
+  constructor(private readonly _rootStore: IRootStore) {}
+
+  readonly init = (): void => {
+    this._adapters.length = 0;
+
+    const { analytics } = this._rootStore.regionConfigStore.config;
 
     if (analytics.mytracker.enabled && analytics.mytracker.trackerId) {
       this._adapters.push(new MyTrackerAdapter(analytics.mytracker.trackerId));
@@ -22,9 +24,7 @@ class AnalyticsStore implements IAnalyticsStore {
     if (analytics.yandexMetrika.enabled && analytics.yandexMetrika.counterId) {
       this._adapters.push(new YandexMetrikaAdapter(analytics.yandexMetrika.counterId));
     }
-  }
 
-  readonly init = (): void => {
     this._adapters.forEach((adapter) => adapter.init());
     this._sendEvent(EAnalyticsEvent.appOpen);
   };
@@ -52,7 +52,7 @@ class AnalyticsStore implements IAnalyticsStore {
   };
 
   readonly sendServiceClick = (serviceId: string, categoryId?: string): void => {
-    const service = findServiceOrChannel(serviceId);
+    const service = this._rootStore.regionConfigStore.findServiceOrChannel(serviceId);
 
     this._sendEvent(EAnalyticsEvent.serviceClick, {
       serviceId,
@@ -62,7 +62,7 @@ class AnalyticsStore implements IAnalyticsStore {
   };
 
   readonly sendServiceOpen = (serviceId: string): void => {
-    const service = findServiceOrChannel(serviceId);
+    const service = this._rootStore.regionConfigStore.findServiceOrChannel(serviceId);
 
     this._sendEvent(EAnalyticsEvent.serviceOpen, {
       serviceId,
@@ -72,7 +72,9 @@ class AnalyticsStore implements IAnalyticsStore {
   };
 
   readonly sendCategoryClick = (categoryId: string): void => {
-    const category = regionConfig.categories.find((c) => c.id === categoryId);
+    const category = this._rootStore.regionConfigStore.config.categories.find(
+      (c) => c.id === categoryId
+    );
 
     this._sendEvent(EAnalyticsEvent.categoryClick, {
       categoryId,
@@ -81,7 +83,9 @@ class AnalyticsStore implements IAnalyticsStore {
   };
 
   readonly sendChannelClick = (channelId: string): void => {
-    const channel = regionConfig.channels.find((c) => c.id === channelId);
+    const channel = this._rootStore.regionConfigStore.config.channels.find(
+      (c) => c.id === channelId
+    );
 
     this._sendEvent(EAnalyticsEvent.channelClick, {
       channelName: channel?.name ?? '',

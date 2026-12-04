@@ -9,6 +9,9 @@ import { AppParamsStore } from '../appParams';
 import { IAppParamsStore } from '../appParams/declarations';
 import { ErrorStore } from '../error';
 import { IErrorStore } from '../error/declaration';
+import { EErrorType } from '../error/types';
+import { RegionConfigStore } from '../regionConfig';
+import { IRegionConfigStore } from '../regionConfig/declaration';
 import { RouterStore } from '../router';
 import { IRouterStore } from '../router/declarations';
 import { ISnackbarStore } from '../snackbar/declarations';
@@ -21,9 +24,11 @@ class RootStore implements IRootStore {
   readonly appParamsStore: IAppParamsStore = new AppParamsStore();
   readonly routerStore: IRouterStore = new RouterStore(this);
   readonly snackbarStore: ISnackbarStore = new SnackbarStore();
+  readonly regionConfigStore: IRegionConfigStore = new RegionConfigStore();
   readonly analyticsStore: IAnalyticsStore = new AnalyticsStore(this);
   readonly errorStore: IErrorStore = new ErrorStore();
   readonly reload = () => {
+    this.regionConfigStore.reset();
     this.appState.reset();
   };
 
@@ -41,16 +46,25 @@ class RootStore implements IRootStore {
     this.appParamsStore.setInitData(initProps.initData);
     this.errorStore.init();
 
-    await this.routerStore.init(initProps.navigate);
+    try {
+      await this.regionConfigStore.load();
+      await this.routerStore.init(initProps.navigate);
 
-    this.analyticsStore.init();
-    this.routerStore.replace(ERoutePath.root);
+      this.analyticsStore.init();
+      this.routerStore.replace(ERoutePath.root);
 
-    await loaderTimer;
+      await loaderTimer;
 
-    this.appState.setLoadedSuccessfully();
+      this.appState.setLoadedSuccessfully();
 
-    return true;
+      return true;
+    } catch (error) {
+      this.errorStore.error(error, { type: EErrorType.REGION_CONFIG, extra: 'init load failed' });
+      await loaderTimer;
+      this.appState.setLoadedWithError();
+
+      return false;
+    }
   };
 
   readonly destroy = (): void => {
