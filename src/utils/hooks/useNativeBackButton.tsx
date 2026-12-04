@@ -3,7 +3,6 @@ import { useLocation } from 'react-router';
 
 import { ERoutePath } from 'config/router';
 import { useRouterStore } from 'store/hooks';
-import noop from 'utils/noop';
 
 const BACK_BUTTON_EXCLUDE_PATHS: string[] = [ERoutePath.root, ERoutePath.error];
 
@@ -22,21 +21,31 @@ export const useNativeBackButton = () => {
   }, [goBack]);
 
   React.useEffect(() => {
-    if (!WebApp.BackButton) {
-      return noop;
+    const backButton = window.WebApp?.BackButton;
+
+    if (!backButton) {
+      return;
     }
 
+    const onBack = () => handleBack();
+
     if (shouldBackButtonShow) {
-      WebApp.BackButton.show();
-      WebApp.BackButton.onClick(handleBack);
+      backButton.show();
+      backButton.onClick(onBack);
     } else {
-      WebApp.BackButton.hide();
+      backButton.hide();
     }
 
     return () => {
-      WebApp.BackButton.offClick(handleBack);
+      backButton.offClick(onBack);
+
+      if (!shouldBackButtonShow) {
+        backButton.hide();
+      }
     };
-  }, [handleBack, shouldBackButtonShow]);
+    // pathname — чтобы на каждом переходе заново вызывать show()
+    // (иначе при true→true эффект не срабатывает, а хост после смены URL сбрасывает кнопку)
+  }, [handleBack, location.pathname, shouldBackButtonShow]);
 
   return { shouldBackButtonShow, handleBack };
 };
