@@ -1,6 +1,7 @@
 import { ERoutePath } from 'config/router';
 import { SnackbarStore } from 'store/globals/snackbar';
 import { AppStateModel } from 'store/models/AppStateModel';
+import { parseServiceStartParam, readLaunchStartParam } from 'utils/deeplink';
 import { initStoreContext } from 'utils/initStoreContext';
 
 import { AnalyticsStore } from '../analytics';
@@ -51,7 +52,15 @@ class RootStore implements IRootStore {
       await this.routerStore.init(initProps.navigate);
 
       this.analyticsStore.init();
-      this.routerStore.replace(ERoutePath.root);
+
+      const deepServiceId = parseServiceStartParam(readLaunchStartParam());
+      if (deepServiceId && this.regionConfigStore.findServiceOrChannel(deepServiceId)) {
+        this.routerStore.replace(ERoutePath.service, {
+          dynamicParams: { serviceId: deepServiceId },
+        });
+      } else {
+        this.routerStore.replace(ERoutePath.root);
+      }
 
       await loaderTimer;
 
