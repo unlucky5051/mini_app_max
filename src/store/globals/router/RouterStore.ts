@@ -3,6 +3,7 @@ import { NavigateFunction, type NavigateOptions } from 'react-router';
 
 import { ERoutePath } from 'config/router';
 import { IGlobalStore } from 'store/interfaces';
+import { getHistoryIdx } from 'utils/getHistoryIdx';
 
 import { IRootStore } from '../root/declarations';
 
@@ -49,6 +50,11 @@ export class RouterStore implements IGlobalStore, IRouterStore {
   };
 
   readonly goBack = () => {
+    // После deeplink replace история пустая — иначе -1 может закрыть мини-апп
+    if (getHistoryIdx() <= 0) {
+      this.replaceWithReset(ERoutePath.root);
+      return;
+    }
     this._navigate?.(-1);
   };
 

@@ -1,50 +1,92 @@
 import * as React from 'react';
 import { useLocation } from 'react-router';
 
-import { ERoutePath } from 'config/router';
 import { useRouterStore } from 'store/hooks';
+import { shouldShowNativeBackButton } from 'utils/backButtonVisibility';
 
-const BACK_BUTTON_EXCLUDE_PATHS: string[] = [ERoutePath.root, ERoutePath.error];
+export { shouldShowNativeBackButton } from 'utils/backButtonVisibility';
 
 export const useNativeBackButton = () => {
   const location = useLocation();
   const { goBack } = useRouterStore();
 
-  // Если потребуется добавить в исключения динамические роуты,
-  // то определение текущего ERoutePath нужно будет доработать
-  const path = location.pathname as ERoutePath;
-
-  const shouldBackButtonShow = !BACK_BUTTON_EXCLUDE_PATHS.includes(path);
+  const shouldBackButtonShow = shouldShowNativeBackButton(location.pathname);
 
   const handleBack = React.useCallback(() => {
     goBack();
   }, [goBack]);
 
   React.useEffect(() => {
-    const backButton = window.WebApp?.BackButton;
-
-    if (!backButton) {
-      return;
-    }
+    let cancelled = false;
+    let retryTimer: number | undefined;
+    let reassertTimer: number | undefined;
+    let tries = 0;
 
     const onBack = () => handleBack();
 
-    if (shouldBackButtonShow) {
-      backButton.show();
-      backButton.onClick(onBack);
-    } else {
-      backButton.hide();
-    }
+    const apply = () => {
+      if (cancelled) {
+        return;
+      }
+
+      const backButton = window.WebApp?.BackButton;
+
+      if (!backButton) {
+        // Bridge может подняться чуть позже ready()/скрипта
+        if (tries < 40) {
+          tries += 1;
+          retryTimer = window.setTimeout(apply, 50);
+        }
+        return;
+      }
+
+      if (shouldBackButtonShow) {
+        backButton.show();
+        backButton.onClick(onBack);
+        // Хост иногда сбрасывает кнопку сразу после смены URL — повторно показать
+        reassertTimer = window.setTimeout(() => {
+          if (!cancelled && shouldBackButtonShow) {
+            window.WebApp?.BackButton?.show();
+          }
+        }, 100);
+      } else {
+        backButton.hide();
+      }
+    };
+
+    apply();
+
+    const reassert = () => {
+      if (cancelled || !shouldBackButtonShow) {
+        return;
+      }
+      window.WebApp?.BackButton?.show();
+    };
+
+    document.addEventListener('visibilitychange', reassert);
+    window.addEventListener('pageshow', reassert);
 
     return () => {
-      backButton.offClick(onBack);
+      cancelled = true;
+      if (retryTimer !== undefined) {
+        window.clearTimeout(retryTimer);
+      }
+      if (reassertTimer !== undefined) {
+        window.clearTimeout(reassertTimer);
+      }
+      document.removeEventListener('visibilitychange', reassert);
+      window.removeEventListener('pageshow', reassert);
 
+      const backButton = window.WebApp?.BackButton;
+      if (!backButton) {
+        return;
+      }
+
+      backButton.offClick(onBack);
       if (!shouldBackButtonShow) {
         backButton.hide();
       }
     };
-    // pathname — чтобы на каждом переходе заново вызывать show()
-    // (иначе при true→true эффект не срабатывает, а хост после смены URL сбрасывает кнопку)
   }, [handleBack, location.pathname, shouldBackButtonShow]);
 
   return { shouldBackButtonShow, handleBack };
