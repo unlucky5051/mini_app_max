@@ -3,7 +3,7 @@ import { NavigateFunction, type NavigateOptions } from 'react-router';
 
 import { ERoutePath } from 'config/router';
 import { IGlobalStore } from 'store/interfaces';
-import { getHistoryIdx } from 'utils/getHistoryIdx';
+import { getHistoryIdx, setMemoryHistoryIdx } from 'utils/getHistoryIdx';
 
 import { IRootStore } from '../root/declarations';
 
@@ -17,6 +17,7 @@ export class RouterStore implements IGlobalStore, IRouterStore {
 
   readonly init = (navigate: NavigateFunction): Promise<boolean> => {
     this._navigate = navigate;
+    setMemoryHistoryIdx(0);
 
     return Promise.resolve(true);
   };
@@ -31,11 +32,9 @@ export class RouterStore implements IGlobalStore, IRouterStore {
 
   /**
    * Заменяет текущий маршрут без добавления в историю и сбрасывает счётчик вложенности.
-   *
-   * @param to - Новый маршрут, на который нужно перейти.
-   * @param options - Дополнительные параметры навигации.
    */
   readonly replaceWithReset = (to: ERoutePath, options?: NavigateOptions) => {
+    setMemoryHistoryIdx(0);
     this._navigate?.(to, {
       ...options,
       replace: true,
@@ -50,16 +49,16 @@ export class RouterStore implements IGlobalStore, IRouterStore {
   };
 
   readonly goBack = () => {
-    // После deeplink replace история пустая — иначе -1 может закрыть мини-апп
     if (getHistoryIdx() <= 0) {
       this.replaceWithReset(ERoutePath.root);
       return;
     }
+    setMemoryHistoryIdx(getHistoryIdx() - 1);
     this._navigate?.(-1);
   };
 
-  readonly setHash = (hash: string) => {
-    history.replaceState(null, '', `${window.location.pathname}#${hash}`);
+  readonly setHash = (_hash: string) => {
+    // Memory-router: не трогаем window.location — иначе Max сбрасывает BackButton
   };
 
   private readonly _navigateToRoute = (
@@ -71,6 +70,10 @@ export class RouterStore implements IGlobalStore, IRouterStore {
     const path = options?.dynamicParams
       ? this._replaceDynamicPathParams(to, options.dynamicParams)
       : to;
+
+    if (!options?.isReplace) {
+      setMemoryHistoryIdx(getHistoryIdx() + 1);
+    }
 
     this._navigate?.(path, {
       ...options?.navigateOptions,
@@ -93,4 +96,4 @@ export class RouterStore implements IGlobalStore, IRouterStore {
       return acc;
     }, path);
   };
-}
+};

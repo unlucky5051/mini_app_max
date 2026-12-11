@@ -1,11 +1,11 @@
-export const getHistoryIdx = (): number => {
-  const state: unknown = window.history.state;
+/**
+ * Индекс in-memory истории (createMemoryRouter).
+ * window.history при memory-router не обновляется — счётчик ведёт RouterStore.
+ */
+let memoryHistoryIdx = 0;
 
-  if (typeof state === 'object' && state !== null && 'idx' in state) {
-    const { idx } = state as { idx: unknown };
+export const getHistoryIdx = (): number => memoryHistoryIdx;
 
-    return typeof idx === 'number' ? idx : 0;
-  }
-
-  return 0;
+export const setMemoryHistoryIdx = (idx: number): void => {
+  memoryHistoryIdx = Math.max(0, idx);
 };
