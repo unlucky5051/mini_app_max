@@ -49,10 +49,16 @@ def clear_tables() -> None:
     Analytics.delete().execute()
 
 
-def _normalize_type(raw: str | None) -> str:
-    value = (raw or "chatbot").strip()
-    if value == "channel":
-        return "chatbot"
+ALLOWED_TYPES = frozenset({"channel", "chatbot", "site", "miniApp", "form"})
+
+
+def validate_item_type(raw: str | None, *, context: str) -> str:
+    value = (raw or "").strip()
+    if value not in ALLOWED_TYPES:
+        raise ValueError(
+            f"{context}: недопустимый type={raw!r}. "
+            f"Допустимо: {', '.join(sorted(ALLOWED_TYPES))}"
+        )
     return value
 
 
@@ -73,7 +79,7 @@ def seed_from_data(data: dict) -> None:
             name=item["name"],
             description=item["description"],
             icon=item.get("icon"),
-            type=_normalize_type(item.get("type")),
+            type=validate_item_type(item.get("type"), context=f"channels[{index}] id={item.get('id')}"),
             owner=item["owner"],
             link=item["link"],
             tags_json=json.dumps(item.get("tags") or [], ensure_ascii=False),
@@ -90,7 +96,7 @@ def seed_from_data(data: dict) -> None:
             name=item["name"],
             description=item["description"],
             icon=item.get("icon"),
-            type=_normalize_type(item.get("type")),
+            type=validate_item_type(item.get("type"), context=f"services[{index}] id={item.get('id')}"),
             owner=item["owner"],
             link=item["link"],
             tags_json=json.dumps(item.get("tags") or [], ensure_ascii=False),
@@ -152,7 +158,11 @@ def build_region_config() -> dict:
 
     categories = []
     for row in Category.select().order_by(Category.sort_order, Category.id):
-        item: dict = {"id": row.id, "name": row.name}
+        item: dict = {
+            "id": row.id,
+            "name": row.name,
+            "sort_order": row.sort_order,
+        }
         if row.icon:
             item["icon"] = row.icon
         if row.show_on_main:
@@ -169,6 +179,7 @@ def build_region_config() -> dict:
             "owner": row.owner,
             "link": row.link,
             "category_ids": channel_cats.get(row.id, []),
+            "sort_order": row.sort_order,
         }
         if row.icon:
             item["icon"] = row.icon
@@ -190,6 +201,7 @@ def build_region_config() -> dict:
             "owner": row.owner,
             "link": row.link,
             "category_ids": service_cats.get(row.id, []),
+            "sort_order": row.sort_order,
         }
         if row.icon:
             item["icon"] = row.icon

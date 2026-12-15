@@ -5,7 +5,7 @@
       "name": "Артюхов Дмитрий Андреевич",
       "description": "Официальный канал губернатора Ямала.",
       "icon": "artykhov.webp",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "Власть",
       "link": "https://max.ru/artyukhov_da",
       "tags": [
@@ -20,7 +20,7 @@
       "name": "ЯМАЛ. Официально",
       "description": "Официальный канал Правительства Ямало-Ненецкого автономного округа.",
       "icon": "yanaoofficial.jpeg",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "Власть",
       "link": "https://max.ru/YANAO_official",
       "tags": [
@@ -35,7 +35,7 @@
       "name": "Новосёлова Ирина Игоревна",
       "description": "Официальный канал первого заместителя Губернатора Ямало-Ненецкого автономного округа.",
       "icon": "novoselova.png",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "Власть",
       "link": "https://web.max.ru/-70931336260215",
       "tags": [
@@ -49,7 +49,7 @@
       "name": "Хайруллин Наиль Рафаилович",
       "description": "Официальный канал директора молодёжной политики Ямало-Ненецкого автономного округа.",
       "icon": "khairullin.png",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "Власть",
       "link": "https://max.ru/nailkhairullin",
       "tags": [
@@ -63,7 +63,7 @@
       "name": "Титовский Алексей Леонидович",
       "description": "Официальный канал главы города Салехарда.",
       "icon": "titovsky.webp",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "Власть",
       "link": "https://max.ru/titovsky_al",
       "tags": [
@@ -81,7 +81,7 @@
       "name": "Аксёнов Сергей Викторович",
       "description": "Официальный канал главы Красноселькупского района.",
       "icon": "aksenov.png",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "Власть",
       "link": "https://max.ru/channel_aksenov_selkup",
       "tags": [
@@ -99,7 +99,7 @@
       "name": "Бандурко Андрей Витальевич",
       "description": "Официальный канал главы города Губкинский.",
       "icon": "bandurko.webp",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "Власть",
       "link": "https://max.ru/bandurko_av",
       "tags": [
@@ -117,7 +117,7 @@
       "name": "Жаромских Дмитрий Георгиевич",
       "description": "Официальный канал главы Надымского района.",
       "icon": "zharomskih.webp",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "Власть",
       "link": "https://max.ru/zharomskihdg",
       "tags": [
@@ -135,7 +135,7 @@
       "name": "Колодин Антон Александрович",
       "description": "Официальный канал главы города Новый Уренгой.",
       "icon": "kolodin.webp",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "Власть",
       "link": "https://max.ru/id8904028004_gos",
       "tags": [
@@ -153,7 +153,7 @@
       "name": "Молдован Елена Викторовна",
       "description": "Официальный канал главы города Муравленко.",
       "icon": "moldovan.webp",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "Власть",
       "link": "https://max.ru/id8906006091_gos",
       "tags": [
@@ -171,7 +171,7 @@
       "name": "Романов Алексей Викторович",
       "description": "Официальный канал главы города Ноябрьск.",
       "icon": "romanovav89.jpg",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "Власть",
       "link": "https://max.ru/id8905001855_gos2",
       "tags": [
@@ -189,7 +189,7 @@
       "name": "Трапезников Кирилл Михайлович",
       "description": "Официальный канал главы Пуровского района.",
       "icon": "trapeznikov.webp",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "Власть",
       "link": "https://max.ru/join/LqoU6E4i1hSw-5N1TINnyzxaET8KIrObYWAlDx5hM9A",
       "tags": [
@@ -207,7 +207,7 @@
       "name": "Трескова Марина Ароновна",
       "description": "Официальный канал главы Приуральского района.",
       "icon": "treskova.webp",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "Власть",
       "link": "https://max.ru/join/eTmSuY3isIlsiIHCD_-uGwLZkWYjPgtxo1mgQk9zpIM",
       "tags": [
@@ -225,7 +225,7 @@
       "name": "Чуланов Артём Иванович",
       "description": "Официальный канал главы Ямальского района.",
       "icon": "chulanov.webp",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "Власть",
       "link": "https://max.ru/channel_chulanov_ai",
       "tags": [
@@ -243,7 +243,7 @@
       "name": "Югай Виктор Климентьевич",
       "description": "Официальный канал главы Тазовского района.",
       "icon": "ugai.webp",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "Власть",
       "link": "https://max.ru/id8910003576_gos",
       "tags": [
@@ -300,7 +300,7 @@
       "name": "Гостехнадзор ЯНАО",
       "description": "Официальный канал Службы по надзору за техническим состоянием самоходных машин и других видов техники ЯНАО.",
       "icon": "gtnyanao.jpeg",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "Органы власти ЯНАО",
       "link": "https://max.ru/id8901017156_gos",
       "category_ids": [
@@ -317,7 +317,7 @@
       "name": "Департамент АПК ЯНАО|Ямальский агропром",
       "description": "Официальный канал Департамента агропромышленного комплекса ЯНАО. Главные новости, люди АПК, афиша мероприятий и полезная информация.",
       "icon": "apkyanao.jpeg",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "Органы власти ЯНАО",
       "link": "https://max.ru/id8901017237_gos",
       "category_ids": [
@@ -333,7 +333,7 @@
       "name": "Департамент благополучия",
       "description": "Официальный канал Департамента социальной защиты населения ЯНАО.",
       "icon": "pubdznyanao.jpeg",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "Органы власти ЯНАО",
       "link": "https://max.ru/pubdznyanao",
       "category_ids": [
@@ -349,7 +349,7 @@
       "name": "Департамент внутренней политики ЯНАО",
       "description": "Официальный канал Департамента внутренней политики ЯНАО.",
       "icon": "dvpyanao.jpeg",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "Органы власти ЯНАО",
       "link": "https://max.ru/id8901019770_gos",
       "category_ids": [
@@ -366,7 +366,7 @@
       "name": "Департамент госжилнадзора ЯНАО",
       "description": "Официальный канал Департамента государственного жилищного надзора ЯНАО.",
       "icon": "dgjnyanao.jpeg",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "Органы власти ЯНАО",
       "link": "https://max.ru/id8901017533_gos",
       "category_ids": [
@@ -382,7 +382,7 @@
       "name": "Департамент государственного заказа ЯНАО",
       "description": "Официальный канал Департамента государственного заказа ЯНАО.",
       "icon": "dgzyanao.jpg",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "Органы власти ЯНАО",
       "link": "https://max.ru/id8901017607_gos",
       "category_ids": [
@@ -398,7 +398,7 @@
       "name": "Департамент гражданской защиты ЯНАО",
       "description": "Официальный канал Департамента гражданской защиты и пожарной безопасности ЯНАО.",
       "icon": "dgzpyanao.jpeg",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "Органы власти ЯНАО",
       "link": "https://max.ru/id8901017188_gos",
       "category_ids": [
@@ -415,7 +415,7 @@
       "name": "Департамент имущественных отношений ЯНАО",
       "description": "Официальный канал Департамента имущественных отношений ЯНАО.",
       "icon": "dioyanao.jpeg",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "Органы власти ЯНАО",
       "link": "https://max.ru/id8901017357_gos",
       "category_ids": [
@@ -432,7 +432,7 @@
       "name": "Департамент образования ЯНАО",
       "description": "Официальный канал Департамента образования ЯНАО.",
       "icon": "yamaleduyanao.jpeg",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "Органы власти ЯНАО",
       "link": "https://max.ru/yamaledu",
       "category_ids": [
@@ -448,7 +448,7 @@
       "name": "Департамент по делам КМНС ЯНАО",
       "description": "Официальный канал Департамента по делам коренных малочисленных народов Севера ЯНАО.",
       "icon": "dkmnsyanao.jpeg",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "Органы власти ЯНАО",
       "link": "https://max.ru/id8901017117_gos",
       "category_ids": [
@@ -465,7 +465,7 @@
       "name": "Департамент природных ресурсов и экологии ЯНАО",
       "description": "Официальный канал Департамента природных ресурсов и экологии ЯНАО.",
       "icon": "dprryanao.jpeg",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "Органы власти ЯНАО",
       "link": "https://max.ru/id8901017195_gos",
       "category_ids": [
@@ -482,7 +482,7 @@
       "name": "Департамент региональной безопасности ЯНАО",
       "description": "Официальный канал Департамента региональной безопасности ЯНАО.",
       "icon": "drbyanao.jpeg",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "Органы власти ЯНАО",
       "link": "https://max.ru/id8901019869_gos",
       "category_ids": [
@@ -499,7 +499,7 @@
       "name": "Департамент энергетики ЯНАО",
       "description": "Официальный канал Департамента энергетики и коммунального комплекса ЯНАО.",
       "icon": "rekyamalyanao.jpeg",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "Органы власти ЯНАО",
       "link": "https://max.ru/id8901017727_gos",
       "category_ids": [
@@ -516,7 +516,7 @@
       "name": "Департамент тарифной политики ЯНАО",
       "description": "Официальный канал Департамента тарифной политики ЯНАО.",
       "icon": "tarifyanao.webp",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "Органы власти ЯНАО",
       "link": "https://max.ru/id8901045227_gos",
       "category_ids": [
@@ -533,7 +533,7 @@
       "name": "Департамент финансов ЯНАО",
       "description": "Официальный канал Департамента финансов ЯНАО.",
       "icon": "finyanao.jpeg",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "Органы власти ЯНАО",
       "link": "https://max.ru/id8901017477_gos",
       "category_ids": [
@@ -550,7 +550,7 @@
       "name": "Дороги и транспорт Ямала",
       "description": "Официальный канал Департамента транспорта и дорожного хозяйства ЯНАО.",
       "icon": "dtidhyanao.jpeg",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "Органы власти ЯНАО",
       "link": "https://max.ru/dtidhyanao",
       "category_ids": [
@@ -567,7 +567,7 @@
       "name": "ИТ и связь на Ямале",
       "description": "Официальный канал Департамента информационных технологий и связи ЯНАО.",
       "icon": "ditisyanao.jpeg",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "Органы власти ЯНАО",
       "link": "https://max.ru/id8901017212_gos",
       "category_ids": [
@@ -584,7 +584,7 @@
       "name": "Культура Ямала",
       "description": "Официальный канал Департамента культуры ЯНАО.",
       "icon": "depcultyanao.jpeg",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "Органы власти ЯНАО",
       "link": "https://max.ru/culturayamala",
       "category_ids": [
@@ -600,7 +600,7 @@
       "name": "Наследие Ямала",
       "description": "Официальный канал Службы государственной охраны объектов культурного наследия ЯНАО.",
       "icon": "nasledie89yanao.jpeg",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "Органы власти ЯНАО",
       "link": "https://max.ru/id8901034761_gos",
       "category_ids": [
@@ -617,7 +617,7 @@
       "name": "Право Арктики",
       "description": "Официальный канал Государственно-правового департамента ЯНАО.",
       "icon": "gpdyanao.jpeg",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "Органы власти ЯНАО",
       "link": "https://max.ru/id8901017413_gos",
       "category_ids": [
@@ -633,7 +633,7 @@
       "name": "Служба ветеринарии ЯНАО",
       "description": "Официальный канал Службы ветеринарии ЯНАО.",
       "icon": "svyanao.jpeg",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "Органы власти ЯНАО",
       "link": "https://max.ru/id8901017364_gos",
       "category_ids": [
@@ -648,7 +648,7 @@
       "name": "Служба ЗАГС ЯНАО",
       "description": "Официальный канал Службы записи актов гражданского состояния ЯНАО.",
       "icon": "zagsyanao.jpeg",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "Органы власти ЯНАО",
       "link": "https://max.ru/id8901017090_gos",
       "category_ids": [
@@ -664,7 +664,7 @@
       "name": "Служба занятости населения Ямала",
       "description": "Официальный канал Департамента занятости населения ЯНАО.",
       "icon": "dznyanao.jpeg",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "Органы власти ЯНАО",
       "link": "https://max.ru/id8901019178_gos",
       "category_ids": [
@@ -681,7 +681,7 @@
       "name": "Служба по делам архивов ЯНАО",
       "description": "Официальный канал Службы по делам архивов ЯНАО.",
       "icon": "spdayanao.jpeg",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "Органы власти ЯНАО",
       "link": "https://max.ru/id8901017371_gos",
       "category_ids": [
@@ -698,7 +698,7 @@
       "name": "Строим Ямал",
       "description": "Официальный канал: Департамента строительства и жилищной политики ЯНАО, Дирекции капитального строительства, Фонда жилищного строительства ЯНАО, Управления Госэкпертизы, Службы ГСН ЯНАО.",
       "icon": "sgsnyanao.jpeg",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "Органы власти ЯНАО",
       "link": "https://max.ru/stroimyamal",
       "category_ids": [
@@ -715,7 +715,7 @@
       "name": "Экономика Ямала",
       "description": "Официальный канал Департамента экономики ЯНАО.",
       "icon": "deyanao.jpeg",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "Органы власти ЯНАО",
       "link": "https://max.ru/id8901017406_gos",
       "category_ids": [
@@ -732,7 +732,7 @@
       "name": "Ямал объединияет",
       "description": "Официальная страница Управления делами Правительства ЯНАО.",
       "icon": "updyanao.jpeg",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "Органы власти ЯНАО",
       "link": "https://max.ru/id8901012616_gos",
       "category_ids": [
@@ -749,7 +749,7 @@
       "name": "Ямал Спорт",
       "description": "Официальный канал Департамента по физической культуре и спорту ЯНАО.",
       "icon": "yamalsportofficialyanao.jpeg",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "Органы власти ЯНАО",
       "link": "https://max.ru/yamal_sport_official",
       "category_ids": [
@@ -766,7 +766,7 @@
       "name": "Ямальская медицина",
       "description": "Официальный канал Департамента здравоохранения ЯНАО.",
       "icon": "depzdravyanao.jpeg",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "Органы власти ЯНАО",
       "link": "https://max.ru/depzdravyanao89",
       "category_ids": [
@@ -783,7 +783,7 @@
       "name": "Ямолод",
       "description": "Официальный канал Департамента молодежной политики ЯНАО.",
       "icon": "yamolodyanao.jpeg",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "Органы власти ЯНАО",
       "link": "https://max.ru/yamolod",
       "category_ids": [
@@ -1205,7 +1205,7 @@
     {
       "id": "transporgubk",
       "name": "Транспорт Губкинский",
-      "description": "Официальный чат-бот МБУ \"Автодорсервис\" г. Губкинский. Информирование пассажиров общественного транспорта (прогноз прибытия, расписание, маршруты).",
+      "description": "Официальный чат-бот МБУ «Автодорсервис» г. Губкинский. Информирование пассажиров общественного транспорта (прогноз прибытия, расписание, маршруты).",
       "icon": "transporgubk.png",
       "type": "chatbot",
       "owner": "Региональные сервисы",
@@ -1385,7 +1385,7 @@
       "name": "г. Салехард",
       "description": "Официальный канал г. Салехард.",
       "icon": "salekhard.jpeg",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "Каналы администраций МО",
       "link": "https://max.ru/salekhard_adm",
       "category_ids": [
@@ -1401,7 +1401,7 @@
       "name": "г. Губкинский",
       "description": "Официальный канал г. Губкинский.",
       "icon": "gubadm.jpeg",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "Каналы администраций МО",
       "link": "https://max.ru/gubadm",
       "category_ids": [
@@ -1417,7 +1417,7 @@
       "name": "г. Муравленко",
       "description": "Официальный канал г. Муравленко.",
       "icon": "muravlenko.jpeg",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "Каналы администраций МО",
       "link": "https://max.ru/id8906003365_gos",
       "category_ids": [
@@ -1433,7 +1433,7 @@
       "name": "г. Новый Уренгой",
       "description": "Официальный канал г. Новый Уренгой.",
       "icon": "nur.jpeg",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "Каналы администраций МО",
       "link": "https://max.ru/nuryanaoru",
       "category_ids": [
@@ -1450,7 +1450,7 @@
       "name": "г. Ноябрьск",
       "description": "Официальный канал г. Ноябрьск.",
       "icon": "noyabrsk.jpeg",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "Каналы администраций МО",
       "link": "https://max.ru/anoyabrsk",
       "category_ids": [
@@ -1466,7 +1466,7 @@
       "name": "Красноселькупский район",
       "description": "Официальный канал Красноселькупского района.",
       "icon": "selkup.jpeg",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "Каналы администраций МО",
       "link": "https://max.ru/id8912001648_gos",
       "category_ids": [
@@ -1482,7 +1482,7 @@
       "name": "Надымский район",
       "description": "Официальный канал Надымского района.",
       "icon": "nadym.jpeg",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "Каналы администраций МО",
       "link": "https://max.ru/nadymregion",
       "category_ids": [
@@ -1498,7 +1498,7 @@
       "name": "Приуральский район",
       "description": "Официальный канал Приуральского района.",
       "icon": "lbt.jpeg",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "Каналы администраций МО",
       "link": "https://max.ru/lbt_yanao_ru",
       "category_ids": [
@@ -1514,7 +1514,7 @@
       "name": "Пуровский район",
       "description": "Официальный канал Пуровского района.",
       "icon": "pur.jpeg",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "Каналы администраций МО",
       "link": "https://max.ru/id8911003762_gos",
       "category_ids": [
@@ -1530,7 +1530,7 @@
       "name": "Тазовский район",
       "description": "Официальный канал Тазовского района.",
       "icon": "tasu.jpeg",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "Каналы администраций МО",
       "link": "https://max.ru/tasu89",
       "category_ids": [
@@ -1546,7 +1546,7 @@
       "name": "Шурышкарский район",
       "description": "Официальный канал Шурышкарского района.",
       "icon": "muji.jpeg",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "Каналы администраций МО",
       "link": "https://max.ru/id8907000920_gos",
       "category_ids": [
@@ -1562,7 +1562,7 @@
       "name": "Ямальский район",
       "description": "Официальный канал Ямальского района.",
       "icon": "yamalskiyraion.jpeg",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "Каналы администраций МО",
       "link": "https://max.ru/moi_yamalskiy_raion",
       "category_ids": [
@@ -1578,7 +1578,7 @@
       "name": "Правительство ЯНАО",
       "description": "Лента новостей официального сайта Правительства.",
       "icon": "govyanao.jpg",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "Полезные каналы",
       "link": "https://max.ru/id8901026048_gos",
       "category_ids": [
@@ -1594,7 +1594,7 @@
       "name": "Госслужба ЯНАО",
       "description": "Информация о государственной службе ЯНАО.",
       "icon": "goswork.jpg",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "Полезные каналы",
       "link": "https://max.ru/id8901026048_gos2",
       "category_ids": [
@@ -1610,7 +1610,7 @@
       "name": "Заксобрание Ямала",
       "description": "Канал Законодательного Собрания ЯНАО.",
       "icon": "zakso.jpeg",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "Полезные каналы",
       "link": "https://max.ru/id8901003763_gos",
       "category_ids": [
@@ -1626,7 +1626,7 @@
       "name": "Избирком ЯНАО. О главном",
       "description": "Официальный канал избирательной комиссии ЯНАО.",
       "icon": "izbirkom.jpeg",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "Полезные каналы",
       "link": "https://max.ru/id8900000167_gos",
       "category_ids": [
@@ -1643,7 +1643,7 @@
       "name": "Кибер Ямал",
       "description": "О цифровых трендах, диджитал лайфхаках и киберпреступлениях на Ямале.",
       "icon": "kiberyamal.jpeg",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "Полезные каналы",
       "link": "https://max.ru/channel_cyber_yamal",
       "category_ids": [
@@ -1659,7 +1659,7 @@
       "name": "Живём на Севере | Ямал",
       "description": "О жизни и развлечениях на Ямале.",
       "icon": "naseverelive.jpeg",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "Полезные каналы",
       "link": "https://max.ru/zhivemnasevere",
       "category_ids": [
@@ -1675,7 +1675,7 @@
       "name": "Пул 89",
       "description": "Ваши глаза и уши на Молодёжи, 9.",
       "icon": "pul89.jpg",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "Полезные каналы",
       "link": "https://max.ru/channel_pool89",
       "category_ids": [
@@ -1692,7 +1692,7 @@
       "name": "Гранты Ямала",
       "description": "Единый грантооператор Ямало-Ненецкого автономного округа. Гранты для СО НКО и добровольцев.",
       "icon": "grantyanao.png",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "Полезные каналы",
       "link": "https://max.ru/id8901041230_biz",
       "category_ids": [
@@ -1708,7 +1708,7 @@
       "name": "Общественная палата Ямала",
       "description": "Будь в курсе общественной жизни региона!",
       "icon": "public.jpg",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "Полезные каналы",
       "link": "https://max.ru/id8901019298_gos",
       "category_ids": [
@@ -1724,7 +1724,7 @@
       "name": "Мой бизнес | Ямало-Ненецкий АО",
       "description": "Поддержка предпринимателей: образовательные программы, компенсации, консультации, микрозаймы.",
       "icon": "mybusiness.jpeg",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "Полезные каналы",
       "link": "https://max.ru/id8901023569_biz",
       "category_ids": [
@@ -1740,7 +1740,7 @@
       "name": "Туризм на Ямале",
       "description": "Горы, чумы, олени, кочевники, ледники, походы и сплавы — всё самое интересное о путешествиях на Ямал здесь.",
       "icon": "yamaltur.jpeg",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "Полезные каналы",
       "link": "https://max.ru/id8901039720_biz",
       "category_ids": [
@@ -1757,7 +1757,7 @@
       "name": "Работа на Ямале",
       "description": "Официальный канал регионального рекрутингового центра.",
       "icon": "workyamal.jpeg",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "Полезные каналы",
       "link": "https://max.ru/id8901039086_gos",
       "category_ids": [
@@ -1774,7 +1774,7 @@
       "name": "РСЧС ЯНАО",
       "description": "Единая государственная система предупреждения и ликвидации чрезвычайных ситуаций.",
       "icon": "rschs.webp",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "Полезные каналы",
       "link": "https://max.ru/id8901017188_gos2",
       "category_ids": [
@@ -1791,7 +1791,7 @@
       "name": "Ямал-медиа",
       "description": "Самый крупный медиахолдинг Ямала. Главные новости ЯНАО.",
       "icon": "yamalmedia.jpeg",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "СМИ",
       "link": "https://max.ru/yamal_media",
       "category_ids": [
@@ -1807,7 +1807,7 @@
       "name": "Вести Ямал",
       "description": "Новости Ямала и Арктики.",
       "icon": "vestiyamal.jpeg",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "СМИ",
       "link": "https://max.ru/vestiyamal",
       "category_ids": [
@@ -1823,7 +1823,7 @@
       "name": "Салехард | Ямал-Медиа",
       "description": "Рассказываем о событиях в Салехарде. Актуальные новости, происшествия и полезная информация, которая точно пригодится на Севере.",
       "icon": "salekhardym.jpeg",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "СМИ",
       "link": "https://max.ru/salechard_yamal_media",
       "category_ids": [
@@ -1840,7 +1840,7 @@
       "name": "Новый Уренгой | Ямал-Медиа",
       "description": "Проверенные новости Нового Уренгоя, происшествия и важные события города. Чётко. Ёмко. По делу.",
       "icon": "nyryamalmedia.webp",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "СМИ",
       "link": "https://max.ru/tvimpulse",
       "category_ids": [
@@ -1857,7 +1857,7 @@
       "name": "Ноябрьск | Ямал-Медиа",
       "description": "Здесь всё про Ноябрьск вчера, сегодня и завтра. Ямал начинается с нас.",
       "icon": "noyayamalmedia.webp",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "СМИ",
       "link": "https://max.ru/migtv",
       "category_ids": [
@@ -1874,7 +1874,7 @@
       "name": "Надым | Ямал-Медиа",
       "description": "Канал телерадиокомпании Надым.",
       "icon": "ndmyamalmedia.webp",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "СМИ",
       "link": "https://max.ru/trknadym",
       "category_ids": [
@@ -1891,7 +1891,7 @@
       "name": "Губкинский | Ямал-Медиа",
       "description": "Главные новости Губкинского и Ямала - в вашем смартфоне.",
       "icon": "gubyamalmedia.webp",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "СМИ",
       "link": "https://max.ru/gubvektor",
       "category_ids": [
@@ -1908,7 +1908,7 @@
       "name": "Муравленко | Ямал-Медиа",
       "description": "Новости Муравленко и Ямала.",
       "icon": "muryamalmedia.webp",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "СМИ",
       "link": "https://max.ru/muravlenko24",
       "category_ids": [
@@ -1925,7 +1925,7 @@
       "name": "Приуралье | Ямал-Медиа",
       "description": "Новости Приуральского района и Ямала.",
       "icon": "priuralye.jpeg",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "СМИ",
       "link": "https://max.ru/priuralye_yamal_media",
       "category_ids": [
@@ -1942,7 +1942,7 @@
       "name": "Красноселькупский район | Ямал-Медиа",
       "description": "Актуальные новости Красноселькупского района.",
       "icon": "krasnoselkupym.jpeg",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "СМИ",
       "link": "https://max.ru/yamalmedia_89",
       "category_ids": [
@@ -1959,7 +1959,7 @@
       "name": "Шурышкарский район | Ямал-Медиа",
       "description": "Новости Шурышкарского района. Подписывайтесь и будьте в курсе событий.",
       "icon": "shuryamalmedia.webp",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "СМИ",
       "link": "https://max.ru/id8907001650_gos",
       "category_ids": [
@@ -1976,7 +1976,7 @@
       "name": "Пуровский район | Ямал-Медиа",
       "description": "Актуальные новости Пуровского района и ЯНАО!",
       "icon": "puryamalmedia.webp",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "СМИ",
       "link": "https://max.ru/purmedia",
       "category_ids": [
@@ -1993,7 +1993,7 @@
       "name": "Тазовский район | Ямал-Медиа",
       "description": "Оперативные новости о жизни Тазовского района и Ямала. Следите за важными событиями вместе с нами!",
       "icon": "tazyamalmedia.webp",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "СМИ",
       "link": "https://max.ru/id8910000166_gos",
       "category_ids": [
@@ -2010,7 +2010,7 @@
       "name": "Ямальский район | Ямал-Медиа",
       "description": "Новости о жизни Ямальского района.",
       "icon": "yamyamalmedia.webp",
-      "type": "chatbot",
+      "type": "channel",
       "owner": "СМИ",
       "link": "https://max.ru/yamaltv",
       "category_ids": [

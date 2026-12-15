@@ -34,7 +34,7 @@ curl http://localhost:8000/api/region
 | `support_items` | Блок поддержки (`chatbot` / `operator` / `techSupport`) |
 | `analytics` | Счётчики MyTracker и Яндекс.Метрики |
 
-Допустимые значения `type` у каналов и сервисов: `chatbot`, `site`, `miniApp`, `form`.
+Допустимые значения `type` у каналов и сервисов: `channel`, `chatbot`, `site`, `miniApp`, `form`.
 
 Теги хранятся в `tags_json` как JSON-массив строк, например: `["жкх","вода"]`.
 

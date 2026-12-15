@@ -8,6 +8,6 @@ export const EXAMPLE_CONFIG_PATH = path.join(ROOT_DIR, 'static', 'region.example
 
 export const STATIC_DIR = path.join(ROOT_DIR, 'static', 'static');
 
-export const VALID_TYPES = ['chatbot', 'site', 'miniApp', 'form'];
+export const VALID_TYPES = ['channel', 'chatbot', 'site', 'miniApp', 'form'];
 
 export const VALID_IMAGE_EXTENSIONS = ['.png', '.jpg', '.jpeg', '.svg', '.webp'];

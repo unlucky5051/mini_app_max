@@ -7,6 +7,7 @@ import { TServiceType } from 'types/config';
 import s from './ServiceTypeBadge.module.scss';
 
 const BADGE_CONFIG: Record<TServiceType, { iconType: EIconType; label: string }> = {
+  channel: { iconType: EIconType.message, label: 'Канал' },
   chatbot: { iconType: EIconType.chatbot, label: 'Чат-бот' },
   site: { iconType: EIconType.externalLink, label: 'Сайт' },
   miniApp: { iconType: EIconType.miniApp, label: 'Мини-приложение' },

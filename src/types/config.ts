@@ -1,4 +1,4 @@
-export type TServiceType = 'chatbot' | 'site' | 'miniApp' | 'form';
+export type TServiceType = 'channel' | 'chatbot' | 'site' | 'miniApp' | 'form';
 
 export type TService = {
   id: string;
