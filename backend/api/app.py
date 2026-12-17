@@ -9,7 +9,7 @@ from fastapi.staticfiles import StaticFiles
 
 from api.routes_region import router as region_router
 from config import PROJECT_NAME, PROJECT_ROOT, settings
-from database import init_db, seed_data
+from database import init_db, seed_admin, seed_data
 from database.models import db
 
 logging.basicConfig(
@@ -32,6 +32,7 @@ async def lifespan(_app: FastAPI):
     )
     with db.connection_context():
         seed_data()
+        seed_admin()
     logger.info("API готов на %s:%s", settings.API_HOST, settings.API_PORT)
     yield
 

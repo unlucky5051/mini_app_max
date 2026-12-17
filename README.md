@@ -13,7 +13,7 @@
 ## Документация
 
 - [Быстрый старт](#быстрый-старт)
-- [Админка наполнения (SQL)](README_admin.md)
+- [Админка наполнения (веб + SQL)](README_admin.md)
 - [Сборка и проверка](docs/region-build-guide.md)
 - [Инструкция по полям конфига / seed JSON](docs/region-instruction.md)
 - [Аналитика](docs/analytics-events.md)
@@ -46,7 +46,7 @@ python main.py
 Откройте http://localhost:8000
 
 - Первый старт с пустой БД → seed из `static/region.json` (или `region.example.json`)
-- Дальше контент правится в PostgreSQL — см. [README_admin.md](README_admin.md)
+- Наполнение: **http://localhost:8080/** (логин из `.env`) — см. [README_admin.md](README_admin.md)
 - Пересобрать фронт: `python main.py --rebuild`
 
 ## Сборка production (только фронт)

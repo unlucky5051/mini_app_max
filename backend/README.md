@@ -57,4 +57,5 @@ python backend/scripts/seed_from_json.py --json static/region.json
 
 ## Правка контента
 
-См. [README_admin.md](../README_admin.md) — SQL для добавления / изменения / удаления.
+- Веб-админка: http://localhost:8080/ (папка `admin/`, API `/api/admin/*` на порту `ADMIN_PORT`)
+- SQL: [README_admin.md](../README_admin.md)

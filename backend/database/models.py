@@ -1,10 +1,13 @@
 import json
 import logging
 
+from datetime import datetime
+
 from peewee import (
     AutoField,
     BooleanField,
     CharField,
+    DateTimeField,
     ForeignKeyField,
     IntegerField,
     Model,
@@ -23,6 +26,16 @@ ALL_TABLES: list = []
 class BaseModel(Model):
     class Meta:
         database = db
+
+
+class AdminUser(BaseModel):
+    id = AutoField()
+    login = CharField(max_length=64, unique=True)
+    password_hash = CharField(max_length=255)
+    created_at = DateTimeField(default=datetime.utcnow)
+
+    class Meta:
+        table_name = "admin_users"
 
 
 class Category(BaseModel):
@@ -202,6 +215,7 @@ def init_db(host: str, port: int, name: str, user: str, password: str) -> None:
 
 ALL_TABLES.extend(
     [
+        AdminUser,
         Category,
         Channel,
         Service,

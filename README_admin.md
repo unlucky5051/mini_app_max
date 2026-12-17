@@ -1,6 +1,27 @@
 # Администрирование наполнения
 
-Контент мини-приложения хранится в **PostgreSQL**. Правки в БД подхватываются без пересборки фронта — достаточно обновить страницу приложения.
+Контент мини-приложения хранится в **PostgreSQL**. Правки подхватываются без пересборки фронта — достаточно обновить страницу приложения.
+
+## Веб-админка (рекомендуется)
+
+После `python main.py` откройте **http://localhost:8080/** (отдельный порт `ADMIN_PORT`, мини-приложение остаётся на `8000`).
+
+Логин/пароль из корневого `.env`: `ADMIN_LOGIN` / `ADMIN_PASSWORD` (по умолчанию `admin` / `admin`). Смените их и `SESSION_SECRET` перед продом.
+
+Только мини-приложение без админки: `python main.py --no-admin`.
+
+В админке можно:
+
+- добавлять / править / удалять категории, каналы, сервисы
+- загружать картинки (пишутся в `static/static/{categories|channels|services}/` и сразу зеркалятся в `public/static/…`, если сборка уже есть)
+
+Поддержка и аналитика по-прежнему правятся SQL / seed — см. разделы ниже.
+
+Исходники UI: папка `admin/`. API: `/api/admin/*` (сессионная cookie).
+
+---
+
+## SQL / psql (альтернатива)
 
 **Первичный seed:** положите `static/region.json` и один раз запустите `python main.py` на пустой БД — таблицы создадутся и заполнятся. Повторные запуски seed не перезаписывают данные.
 
@@ -18,7 +39,7 @@ psql -h localhost -U postgres -d region_services
 curl http://localhost:8000/api/region
 ```
 
-Картинки кладите в `static/static/categories/`, `static/static/channels/`, `static/static/services/`. В поле `icon` указывайте **имя файла** (`governor.png`) или полный URL (`https://...`). После добавления файлов нужен `yarn build` / `python main.py --rebuild`, если картинок ещё нет в `public/`.
+Картинки также можно класть вручную в `static/static/categories/`, `static/static/channels/`, `static/static/services/`. В поле `icon` — **имя файла** (`governor.png`) или полный URL (`https://...`). После ручного добавления файлов нужен `yarn build` / `python main.py --rebuild`, если картинок ещё нет в `public/`.
 
 ---
 

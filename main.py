@@ -4,6 +4,7 @@ import logging
 import os
 import subprocess
 import sys
+import threading
 from pathlib import Path
 
 import uvicorn
@@ -38,6 +39,17 @@ def _ensure_frontend_build() -> None:
     subprocess.run([_yarn(), "build"], cwd=str(ROOT), check=True)
 
 
+def _run_admin() -> None:
+    config = uvicorn.Config(
+        "api.admin_app:app",
+        host=settings.ADMIN_HOST,
+        port=settings.ADMIN_PORT,
+        log_level=settings.LOG_LEVEL.lower(),
+        lifespan="on",
+    )
+    uvicorn.Server(config).run()
+
+
 def main() -> None:
     if not (ROOT / "package.json").is_file():
         raise FileNotFoundError(f"package.json не найден в {ROOT}")
@@ -51,8 +63,13 @@ def main() -> None:
     sys.path.insert(0, str(BACKEND_DIR))
     os.chdir(ROOT)
 
-    host_label = "localhost" if settings.API_HOST == "0.0.0.0" else settings.API_HOST
-    logger.info("%s: http://%s:%s", PROJECT_NAME, host_label, settings.API_PORT)
+    skip_admin = "--no-admin" in sys.argv
+    if not skip_admin:
+        thread = threading.Thread(target=_run_admin, name="admin-uvicorn", daemon=True)
+        thread.start()
+        logger.info("Админка: %s", settings.admin_public_url)
+
+    logger.info("%s: %s", PROJECT_NAME, settings.miniapp_public_url)
     uvicorn.run(
         "api.app:app",
         host=settings.API_HOST,
